@@ -1,9 +1,22 @@
 import React, { useState } from 'react';
-import axios from 'axios';
 import './App.css';
 import LoadingAnimation from './components/LoadingAnimation';
 
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+// Datos simulados para maquetado
+const mockResults = {
+  huggingface: [
+    { disease: 'Tomato Late Blight', confidence: 95, risk: 'High Risk' },
+    { disease: 'Tomato Early Blight', confidence: 78, risk: 'Medium Risk' },
+    { disease: 'Tomato Leaf Mold', confidence: 45, risk: 'Low Risk' },
+    { disease: 'Tomato Healthy', confidence: 12, risk: 'Low Risk' }
+  ],
+  openai: [
+    { disease: 'Bacterial Spot Disease', confidence: 92, risk: 'High Risk' },
+    { disease: 'Septoria Leaf Spot', confidence: 81, risk: 'Medium Risk' },
+    { disease: 'Tomato Yellow Leaf Curl', confidence: 52, risk: 'Medium Risk' },
+    { disease: 'Healthy Plant', confidence: 8, risk: 'Low Risk' }
+  ]
+};
 
 function App() {
   const [selectedImage, setSelectedImage] = useState(null);
@@ -33,33 +46,11 @@ function App() {
     setAnalysisType(type);
     setError(null);
 
-    const formData = new FormData();
-    formData.append('image', selectedImage);
-    formData.append('type', type);
-
-    try {
-      const response = await axios.post(`${API_URL}/api/diagnose`, formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
-        timeout: 30000, // 30 second timeout
-      });
-
-      setResults(response.data.results);
-    } catch (err) {
-      console.error('Error:', err);
-      if (err.code === 'ECONNABORTED') {
-        setError('La solicitud tardó demasiado. Por favor intenta de nuevo.');
-      } else if (err.response) {
-        setError(`Error del servidor: ${err.response.data.error || 'Error desconocido'}`);
-      } else if (err.request) {
-        setError('No se pudo conectar con el servidor. Por favor verifica que el backend esté corriendo.');
-      } else {
-        setError('Error al procesar la imagen. Por favor intenta de nuevo.');
-      }
-    } finally {
+    // Simular análisis con delay de 3 segundos
+    setTimeout(() => {
+      setResults(mockResults[type]);
       setIsAnalyzing(false);
-    }
+    }, 3000);
   };
 
   return (

@@ -1,5 +1,5 @@
 import React from 'react';
-import './LoadingAnimation.css';
+import '../styles/LoadingAnimation.css';
 
 function LoadingAnimation({ analysisType = 'huggingface' }) {
   const analysisText = analysisType === 'huggingface' 
